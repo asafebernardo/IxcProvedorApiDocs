@@ -1,0 +1,36 @@
+{
+  "name": "ixcprovedorapidocs",
+  "version": "0.0.1",
+  "description": "Documentacao mais completa de todas as rotas api do ixc provedor",
+  "keywords": [
+    "ixcsoft",
+    "api",
+    "docapi",
+    "ixcprovedor"
+  ],
+  "homepage": "https://github.com/asafebernardo/IxcProvedorApiDocs#readme",
+  "bugs": {
+    "url": "https://github.com/asafebernardo/IxcProvedorApiDocs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asafebernardo/IxcProvedorApiDocs.git"
+  },
+  "license": "ISC",
+  "author": "Asafe Bernardo",
+  "type": "commonjs",
+  "main": "scripts/build.mjs",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "^15.1.0"
+  },
+  "devDependencies": {
+    "highlight.js": "^11.13.0"
+  }
+}

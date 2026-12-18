@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API - IXC Provedor · Documentação</title>
+    <meta name="description" content="Documentação não oficial da API do IXC Provedor gerada a partir da coleção Postman." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='12' font-weight='700' fill='white' text-anchor='middle'%3EIXC%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./vendor/highlight-github-dark.min.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar esquerda -->
+      <aside class="sidebar" id="sidebar" aria-label="Navegação">
+        <div class="sidebar-header">
+          <a class="brand" href="#/">
+            <span class="brand-logo" aria-hidden="true">IXC</span>
+            <span class="brand-text">
+              <strong>API IXC Provedor</strong>
+              <small>Documentação não oficial</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Buscar endpoints, pastas, rotas..."
+            autocomplete="off"
+            aria-label="Buscar"
+          />
+        </div>
+        <div class="search-results" id="search-results" hidden></div>
+
+        <div class="sidebar-toolbar">
+          <span class="sidebar-title">Explorar</span>
+          <button type="button" class="link-btn" data-action="collapse-sidebar" title="Recolher todas as pastas">
+            Recolher
+          </button>
+        </div>
+
+        <div class="sidebar-tabs" id="sidebar-tabs" role="tablist" aria-label="Seções de documentação"></div>
+        <nav class="sidebar-nav" id="sidebar-tree" aria-label="Árvore de endpoints"></nav>
+
+        <div class="sidebar-footer">
+          <a href="./collection.json" download>⬇ Baixar coleção Postman</a>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+      <!-- Conteúdo -->
+      <div class="content-wrap">
+        <header class="topbar">
+          <button type="button" class="icon-btn mobile-only" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+          <nav class="breadcrumbs" id="breadcrumbs" aria-label="Você está aqui"></nav>
+        </header>
+        <main class="content" id="content" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <script src="./vendor/marked.min.js"></script>
+    <script src="./vendor/purify.min.js"></script>
+    <script src="./vendor/highlight.min.js"></script>
+    <script src="./app.js"></script>
+    <script>
+      // O botão mobile compartilha a função de abrir/fechar a sidebar.
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.id === 'mobile-menu-btn') {
+          document.body.classList.toggle('sidebar-open');
+        }
+      });
+    </script>
+  </body>
+</html>
