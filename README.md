@@ -44,12 +44,14 @@ Configuração única no repositório (feita uma vez, pela interface do GitHub):
 1. **Settings → Pages → Build and deployment → Source:** selecione **GitHub Actions**.
 2. Faça um push na `main` (ou rode o workflow manualmente).
 
+> **Importante:** esse passo 1 é obrigatório uma única vez. Enquanto o GitHub Pages não estiver habilitado no repositório (com Source = GitHub Actions), o deploy falha — o `GITHUB_TOKEN` do workflow não tem permissão para criar o site Pages por conta própria (é necessário um token com permissão de administração). O erro típico é `HttpError: Not Found - .../repos/<owner>/<repo>/pages`.
+
 O site ficará disponível em `https://<usuario>.github.io/<repositorio>/`, ou seja, neste projeto em **https://asafebernardo.github.io/IxcProvedorApiDocs/**.
 
 Observações:
 - Todos os caminhos do site são **relativos** (`./data`, `./vendor`, `./collection.json`) e a navegação usa **hash** (`#/request/...`, `#/folder/...`), então o site funciona em subpasta (`/IxcProvedorApiDocs/`) sem configuração extra.
 - O build gera um arquivo `.nojekyll` no `dist/` para o Pages servir os arquivos diretamente, sem processamento do Jekyll.
-- O workflow usa `actions/checkout@v7`, `actions/setup-node@v7` (Node 24), `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5` e `actions/deploy-pages@v5`, com as permissões `contents: read`, `pages: write` e `id-token: write`.
+- O workflow usa `actions/checkout@v7`, `actions/setup-node@v7` (Node 24), `actions/upload-pages-artifact@v5` e `actions/deploy-pages@v5`, com as permissões `contents: read`, `pages: write` e `id-token: write`. O `actions/configure-pages` foi removido do fluxo porque falha com 404 enquanto o Pages não está habilitado e o site estático relativo não precisa dos outputs dele.
 
 ### Estrutura do projeto
 
