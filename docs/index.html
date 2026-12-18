@@ -23,17 +23,6 @@
           </a>
         </div>
 
-        <div class="search-box">
-          <input
-            type="search"
-            id="search-input"
-            placeholder="Buscar endpoints, pastas, rotas..."
-            autocomplete="off"
-            aria-label="Buscar"
-          />
-        </div>
-        <div class="search-results" id="search-results" hidden></div>
-
         <div class="sidebar-toolbar">
           <span class="sidebar-title">Explorar</span>
           <button type="button" class="link-btn" data-action="collapse-sidebar" title="Recolher todas as pastas">
@@ -55,6 +44,17 @@
         <header class="topbar">
           <button type="button" class="icon-btn mobile-only" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
           <nav class="breadcrumbs" id="breadcrumbs" aria-label="Você está aqui"></nav>
+          <div class="search-box" role="search">
+            <span class="search-box-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Buscar endpoints, pastas, rotas..."
+              autocomplete="off"
+              aria-label="Buscar"
+            />
+            <div class="search-results" id="search-results" hidden></div>
+          </div>
         </header>
         <main class="content" id="content" tabindex="-1"></main>
       </div>

@@ -197,37 +197,59 @@ code {
 }
 
 .search-box {
-  padding: 12px 14px 6px;
+  position: relative;
+  flex: 0 0 auto;
+  width: min(340px, 38vw);
+  display: flex;
+  align-items: center;
+}
+
+.search-box-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .search-box input {
   width: 100%;
-  padding: 9px 11px;
+  padding: 7px 11px 7px 30px;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  background: #0b1324;
-  color: #e2e8f0;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
   font-size: 13px;
   outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
 }
 
 .search-box input::placeholder {
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .search-box input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .search-results {
-  margin: 4px 10px 6px;
-  max-height: 42vh;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 60;
+  max-height: 70vh;
   overflow: auto;
-  background: var(--sidebar-bg-2);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 8px;
-  padding: 4px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+  padding: 5px;
 }
 
 .search-item {
@@ -236,12 +258,12 @@ code {
   gap: 8px;
   padding: 7px 8px;
   border-radius: 6px;
-  color: var(--sidebar-text);
+  color: var(--text);
   text-decoration: none;
 }
 
 .search-item:hover {
-  background: rgba(59, 130, 246, 0.22);
+  background: var(--accent-soft);
   text-decoration: none;
 }
 
@@ -257,13 +279,14 @@ code {
 
 .search-name {
   font-size: 13px;
-  color: #f1f5f9;
+  font-weight: 600;
+  color: var(--text);
   overflow-wrap: anywhere;
 }
 
 .search-sub {
   font-size: 11px;
-  color: var(--sidebar-text-dim);
+  color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
@@ -271,7 +294,7 @@ code {
 .search-more {
   padding: 10px;
   font-size: 12px;
-  color: var(--sidebar-text-dim);
+  color: var(--text-muted);
 }
 
 .sidebar-toolbar {
@@ -1322,6 +1345,21 @@ code {
 
   .topbar {
     padding: 8px 14px;
+  }
+
+  .search-box {
+    width: min(200px, 46vw);
+  }
+
+  .search-box input {
+    font-size: 12.5px;
+    padding: 6px 8px 6px 28px;
+  }
+
+  .search-results {
+    left: auto;
+    right: 0;
+    width: min(92vw, 340px);
   }
 
   .page-header h1 {

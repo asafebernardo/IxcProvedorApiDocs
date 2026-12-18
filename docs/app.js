@@ -1115,6 +1115,21 @@ async function init() {
       runSearch('');
     }
   });
+  // Fecha o dropdown de busca ao clicar fora ou ao escolher um resultado.
+  document.addEventListener('click', (e) => {
+    const box = e.target.closest('.search-box');
+    const results = $('#search-results');
+    if (!box) {
+      results.hidden = true;
+      return;
+    }
+    if (e.target.closest('.search-item')) {
+      const input = $('#search-input');
+      input.value = '';
+      results.hidden = true;
+      results.innerHTML = '';
+    }
+  });
   $('[data-action="collapse-sidebar"]').addEventListener('click', () => {
     // recolhe as pastas abertas da aba ativa
     const panel = $(`.tree-panel[data-id="${CSS.escape(state.activeTab)}"]`);
